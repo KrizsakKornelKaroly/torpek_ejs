@@ -1,0 +1,39 @@
+<%- include('header') %>
+
+    <h3 class="mb-3">Új törpe hozzáadása</h3>
+
+    <%- include('message') %>
+
+            <form action="/new" method="POST">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nev" name="nev">
+                    <label for="nev">Név</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="klan" name="klan" placeholder="">
+                    <label for="klan">Klán</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="nem" id="nem" class="form-select">
+                        <option value="F">Férfi</option>
+                        <option value="N">Nő</option>
+                    </select>
+                    <label for="nem">Nem</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="suly" placeholder="" name="suly">
+                    <label for="name">Súly</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="magassag" placeholder="" name="magassag">
+                    <label for="magassag">Magasság</label>
+                </div>
+
+                <input type="submit" value="Felvétel" class="btn btn-outline-success" name="saveBtn">
+                <a href="/" class="btn btn-outline-secondary">Vissza</a>
+            </form>
+            <%- include('footer') %>

@@ -1,0 +1,39 @@
+<%- include('header') %>
+
+    <h3 class="mb-3">Törpe módosítása</h3>
+
+    <%- include('message') %>
+
+            <form action="/edit/<%= id %>" method="POST">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="nev" name="nev" value="<%= data.nev %>">
+                    <label for="nev">Név</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="klan" name="klan" placeholder="" value="<%= data.klan %>">
+                    <label for="klan">Klán</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="nem" id="nem" class="form-select">
+                        <option value="F" <% if (data.nem == 'F'){%> selected <%}%>>Férfi</option>
+                        <option value="N" <% if (data.nem == 'N'){%> selected <%}%>>Nő</option>
+                    </select>
+                    <label for="nem">Nem</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="suly" placeholder="" name="suly" value="<%= data.suly %>">
+                    <label for="name">Súly</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="magassag" placeholder="" name="magassag" value="<%= data.magassag %>">
+                    <label for="magassag">Magasság</label>
+                </div>
+
+                <input type="submit" value="Módosítás" class="btn btn-outline-warning" name="saveBtn">
+                <a href="/" class="btn btn-outline-secondary">Vissza</a>
+            </form>
+            <%- include('footer') %>
